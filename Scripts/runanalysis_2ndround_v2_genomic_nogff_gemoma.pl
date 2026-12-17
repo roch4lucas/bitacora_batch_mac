@@ -154,11 +154,11 @@ foreach my $chem (@chemosensory){
 	close Gemvfile;
 
 	if ($gemomaversion >= 190){
-		system ("java -jar $gemomap CLI GeMoMa s=$chem\/$name\_Vs$chem\_tblastn\.outfmt6_filtered.txt t=$genome c=$chem\/$chem\_db_filt.fasta outdir=$chem/gemoma_outdir o=STATIC p=10000 ct=0.2 tag=prediction pa=false > $chem\/gemoma.out 2> $chem\/gemoma.err");
+		system ("java -Xmx6G -jar $gemomap CLI GeMoMa s=$chem\/$name\_Vs$chem\_tblastn\.outfmt6_filtered.txt t=$genome c=$chem\/$chem\_db_filt.fasta outdir=$chem/gemoma_outdir o=STATIC p=10000 ct=0.2 tag=prediction pa=false > $chem\/gemoma.out 2> $chem\/gemoma.err");
 	} elsif ($gemomaversion >= 170){
-		system ("java -jar $gemomap CLI GeMoMa s=$chem\/$name\_Vs$chem\_tblastn\.outfmt6_filtered.txt t=$genome c=$chem\/$chem\_db_filt.fasta outdir=$chem/gemoma_outdir p=10000 ct=0.2 tag=prediction pa=false > $chem\/gemoma.out 2> $chem\/gemoma.err");
+		system ("java -Xmx6G -jar $gemomap CLI GeMoMa s=$chem\/$name\_Vs$chem\_tblastn\.outfmt6_filtered.txt t=$genome c=$chem\/$chem\_db_filt.fasta outdir=$chem/gemoma_outdir p=10000 ct=0.2 tag=prediction pa=false > $chem\/gemoma.out 2> $chem\/gemoma.err");
 	} elsif ($gemomaversion < 170){
-		system ("java -jar $gemomap CLI GeMoMa s=$chem\/$name\_Vs$chem\_tblastn\.outfmt6_filtered.txt t=$genome c=$chem\/$chem\_db_filt.fasta outdir=$chem/gemoma_outdir p=10000 ct=0.2 > $chem\/gemoma.out 2> $chem\/gemoma.err");
+		system ("java -Xmx6G -jar $gemomap CLI GeMoMa s=$chem\/$name\_Vs$chem\_tblastn\.outfmt6_filtered.txt t=$genome c=$chem\/$chem\_db_filt.fasta outdir=$chem/gemoma_outdir p=10000 ct=0.2 > $chem\/gemoma.out 2> $chem\/gemoma.err");
 	}
 
 
@@ -183,9 +183,9 @@ foreach my $chem (@chemosensory){
 
 
 	if ($gemomaversion >= 170){
-		system ("java -jar $gemomap CLI GAF g=$chem\/gemoma_outdir/predicted_annotation.gff outdir=$chem/gemoma_outdir t=prediction f= > $chem\/gemoma.out 2> $chem\/gemoma.err");	
+		system ("java -Xmx6G -jar $gemomap CLI GAF g=$chem\/gemoma_outdir/predicted_annotation.gff outdir=$chem/gemoma_outdir t=prediction f= > $chem\/gemoma.out 2> $chem\/gemoma.err");	
 	} elsif ($gemomaversion < 170){
-		system ("java -jar $gemomap CLI GAF g=$chem\/gemoma_outdir/predicted_annotation.gff outdir=$chem/gemoma_outdir f= > $chem\/gemoma.out 2> $chem\/gemoma.err");
+		system ("java -Xmx6G -jar $gemomap CLI GAF g=$chem\/gemoma_outdir/predicted_annotation.gff outdir=$chem/gemoma_outdir f= > $chem\/gemoma.out 2> $chem\/gemoma.err");
 	}
 
 
@@ -211,13 +211,13 @@ foreach my $chem (@chemosensory){
 
 
 	if ($gemomaversion >= 190){
-		system ("java -jar $gemomap CLI AnnotationFinalizer g=$genome a=$chem/gemoma_outdir/filtered_predictions.gff outdir=$chem/gemoma_outdir rename=NO t=prediction tf=false > $chem\/gemoma.out 2> $chem\/gemoma.err"); # added tf (transfer features) but default is false so all keeps the same
+		system ("java -Xmx6G -jar $gemomap CLI AnnotationFinalizer g=$genome a=$chem/gemoma_outdir/filtered_predictions.gff outdir=$chem/gemoma_outdir rename=NO t=prediction tf=false > $chem\/gemoma.out 2> $chem\/gemoma.err"); # added tf (transfer features) but default is false so all keeps the same
 	} elsif ($gemomaversion >= 170){
-		system ("java -jar $gemomap CLI AnnotationFinalizer g=$genome a=$chem/gemoma_outdir/filtered_predictions.gff outdir=$chem/gemoma_outdir rename=NO t=prediction > $chem\/gemoma.out 2> $chem\/gemoma.err");
+		system ("java -Xmx6G -jar $gemomap CLI AnnotationFinalizer g=$genome a=$chem/gemoma_outdir/filtered_predictions.gff outdir=$chem/gemoma_outdir rename=NO t=prediction > $chem\/gemoma.out 2> $chem\/gemoma.err");
 	} elsif ($gemomaversion > 163 && $gemomaversion < 170){
-		system ("java -jar $gemomap CLI AnnotationFinalizer g=$genome a=$chem/gemoma_outdir/filtered_predictions.gff outdir=$chem/gemoma_outdir rename=NO > $chem\/gemoma.out 2> $chem\/gemoma.err");
+		system ("java -Xmx6G -jar $gemomap CLI AnnotationFinalizer g=$genome a=$chem/gemoma_outdir/filtered_predictions.gff outdir=$chem/gemoma_outdir rename=NO > $chem\/gemoma.out 2> $chem\/gemoma.err");
 	} else {
-		system ("java -jar $gemomap CLI AnnotationFinalizer a=$chem/gemoma_outdir/filtered_predictions.gff outdir=$chem/gemoma_outdir rename=NO > $chem\/gemoma.out 2> $chem\/gemoma.err");	
+		system ("java -Xmx6G -jar $gemomap CLI AnnotationFinalizer a=$chem/gemoma_outdir/filtered_predictions.gff outdir=$chem/gemoma_outdir rename=NO > $chem\/gemoma.out 2> $chem\/gemoma.err");	
 	}
 	
 
