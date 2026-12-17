@@ -1,0 +1,1 @@
+add query (HMM and fasta) db files here
